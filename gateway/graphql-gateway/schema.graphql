@@ -1,0 +1,19 @@
+type Query {
+  platformStatus: PlatformStatus!
+  registeredServices: [RegisteredService!]!
+}
+
+type PlatformStatus {
+  name: String!
+  environment: String!
+  version: String!
+}
+
+type RegisteredService {
+  serviceName: String!
+  serviceType: String!
+  owner: String
+  endpoint: String!
+  capabilities: [String!]!
+  complianceTags: [String!]!
+}
