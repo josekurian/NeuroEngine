@@ -1,0 +1,17 @@
+{
+  "case_id": "case-1002",
+  "patient_id": "patient-sz-02",
+  "tenant_id": "sandbox-hospital",
+  "facility_id": "neuro-monitoring",
+  "eeg_study_id": "study-eeg-1002",
+  "prior_seizure_history": false,
+  "medication_adherence_percent": 90,
+  "signals": {
+    "spike_count": 5,
+    "rhythmicity_score": 0.66,
+    "seizure_probability": 0.64,
+    "artifact_ratio": 0.06,
+    "heart_rate_variability": 44
+  },
+  "clinician_note": "Suspicious rhythmic burst with incomplete clinical correlation."
+}

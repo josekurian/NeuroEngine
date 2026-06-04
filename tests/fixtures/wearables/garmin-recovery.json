@@ -1,0 +1,26 @@
+{
+  "summaries": [
+    {
+      "summary_id": "garmin-hrv-001",
+      "device_id": "garmin-fenix-01",
+      "device_model": "Garmin Fenix 8",
+      "signal_type": "hrv.window.v1",
+      "recorded_at": "2026-05-26T05:30:00Z",
+      "value": 52,
+      "unit": "ms",
+      "quality_score": 0.94,
+      "timezone": "America/Chicago"
+    },
+    {
+      "summary_id": "garmin-recovery-001",
+      "device_id": "garmin-fenix-01",
+      "device_model": "Garmin Fenix 8",
+      "signal_type": "recovery.score.v1",
+      "recorded_at": "2026-05-26T05:35:00Z",
+      "value": 84,
+      "unit": "score",
+      "quality_score": 0.95,
+      "timezone": "America/Chicago"
+    }
+  ]
+}

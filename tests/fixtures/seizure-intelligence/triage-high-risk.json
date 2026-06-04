@@ -1,0 +1,17 @@
+{
+  "case_id": "case-1001",
+  "patient_id": "patient-sz-01",
+  "tenant_id": "sandbox-hospital",
+  "facility_id": "epilepsy-center",
+  "eeg_study_id": "study-eeg-1001",
+  "prior_seizure_history": true,
+  "medication_adherence_percent": 72,
+  "signals": {
+    "spike_count": 8,
+    "rhythmicity_score": 0.78,
+    "seizure_probability": 0.83,
+    "artifact_ratio": 0.08,
+    "heart_rate_variability": 39
+  },
+  "clinician_note": "Recent breakthrough events reported overnight."
+}

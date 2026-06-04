@@ -12,6 +12,7 @@ dependencies = [
   "fastapi>=0.116.0",
   "httpx>=0.28.0",
   "openai>=2.0.0",
+  "python-docx>=1.1.2",
   "pydantic>=2.11.0",
   "pydantic-settings>=2.10.0",
   "redis>=6.0.0",
@@ -31,14 +32,44 @@ package-dir = {"" = "."}
 
 [tool.setuptools.packages.find]
 where = [
+  "gateway/api-gateway/src",
+  "ai-services/shared/src",
+  "ai-services/neuro-wellness-service/src",
+  "ai-services/seizure-intelligence-service/src",
+  "ai-services/pediatric-biomarker-service/src",
+  "ai-services/sleep-analytics-service/src",
+  "ai-services/fatigue-ai-service/src",
+  "ai-services/neuro-phenotyping-service/src",
+  "ai-services/multimodal-ai-service/src",
+  "middleware/multimodal-fabric/src",
+  "middleware/semantic-preparation/src",
+  "middleware/agent-orchestration/src",
+  "middleware/openai-toolbox/src",
+  "middleware/tuning-registry/src",
   "middleware/service-registry/src",
   "middleware/ai-abstraction/src",
+  "mcp-servers/wearable-mcp/src",
 ]
 
 [tool.pytest.ini_options]
 pythonpath = [
+  "gateway/api-gateway/src",
+  "ai-services/shared/src",
+  "ai-services/neuro-wellness-service/src",
+  "ai-services/seizure-intelligence-service/src",
+  "ai-services/pediatric-biomarker-service/src",
+  "ai-services/sleep-analytics-service/src",
+  "ai-services/fatigue-ai-service/src",
+  "ai-services/neuro-phenotyping-service/src",
+  "ai-services/multimodal-ai-service/src",
+  "middleware/multimodal-fabric/src",
+  "middleware/semantic-preparation/src",
+  "middleware/agent-orchestration/src",
+  "middleware/openai-toolbox/src",
+  "middleware/tuning-registry/src",
   "middleware/service-registry/src",
   "middleware/ai-abstraction/src",
+  "mcp-servers/wearable-mcp/src",
 ]
 testpaths = ["tests"]
 

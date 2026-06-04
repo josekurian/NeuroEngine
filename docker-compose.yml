@@ -1,4 +1,170 @@
 services:
+  neuro-web:
+    build:
+      context: .
+      dockerfile: frontend/neuro-web/Dockerfile
+    container_name: neuroengine-neuro-web
+    ports:
+      - "8051:8051"
+    depends_on:
+      - api-gateway
+
+  api-gateway:
+    build:
+      context: .
+      dockerfile: gateway/api-gateway/Dockerfile
+    container_name: neuroengine-api-gateway
+    environment:
+      GATEWAY_PORT: 8052
+      SERVICE_REGISTRY_URL: http://service-registry:8053
+      NEURO_WELLNESS_URL: http://neuro-wellness-service:8054
+      SEIZURE_INTELLIGENCE_URL: http://seizure-intelligence-service:8055
+      PEDIATRIC_BIOMARKER_URL: http://pediatric-biomarker-service:8056
+      SLEEP_ANALYTICS_URL: http://sleep-analytics-service:8057
+      FATIGUE_AI_URL: http://fatigue-ai-service:8058
+      NEURO_PHENOTYPING_URL: http://neuro-phenotyping-service:8059
+      MULTIMODAL_INTELLIGENCE_URL: http://multimodal-ai-service:8060
+      SEMANTIC_PREPARATION_URL: http://semantic-preparation:8066
+      AGENT_ORCHESTRATION_URL: http://agent-orchestration:8067
+      OPENAI_TOOLBOX_URL: http://openai-toolbox:8068
+      TUNING_REGISTRY_URL: http://tuning-registry:8069
+    ports:
+      - "8052:8052"
+    depends_on:
+      - service-registry
+      - neuro-wellness-service
+      - seizure-intelligence-service
+      - pediatric-biomarker-service
+      - sleep-analytics-service
+      - fatigue-ai-service
+      - neuro-phenotyping-service
+      - multimodal-ai-service
+      - semantic-preparation
+      - agent-orchestration
+      - openai-toolbox
+      - tuning-registry
+
+  service-registry:
+    build:
+      context: .
+      dockerfile: middleware/service-registry/Dockerfile
+    container_name: neuroengine-service-registry
+    environment:
+      SERVICE_REGISTRY_HOST: 0.0.0.0
+      SERVICE_REGISTRY_PORT: 8053
+    ports:
+      - "8053:8053"
+
+  neuro-wellness-service:
+    build:
+      context: .
+      dockerfile: ai-services/neuro-wellness-service/Dockerfile
+    container_name: neuroengine-neuro-wellness-service
+    environment:
+      SERVICE_PORT: 8054
+    ports:
+      - "8054:8054"
+
+  seizure-intelligence-service:
+    build:
+      context: .
+      dockerfile: ai-services/seizure-intelligence-service/Dockerfile
+    container_name: neuroengine-seizure-intelligence-service
+    environment:
+      SERVICE_PORT: 8055
+    ports:
+      - "8055:8055"
+
+  pediatric-biomarker-service:
+    build:
+      context: .
+      dockerfile: ai-services/pediatric-biomarker-service/Dockerfile
+    container_name: neuroengine-pediatric-biomarker-service
+    environment:
+      SERVICE_PORT: 8056
+    ports:
+      - "8056:8056"
+
+  sleep-analytics-service:
+    build:
+      context: .
+      dockerfile: ai-services/sleep-analytics-service/Dockerfile
+    container_name: neuroengine-sleep-analytics-service
+    environment:
+      SERVICE_PORT: 8057
+    ports:
+      - "8057:8057"
+
+  fatigue-ai-service:
+    build:
+      context: .
+      dockerfile: ai-services/fatigue-ai-service/Dockerfile
+    container_name: neuroengine-fatigue-ai-service
+    environment:
+      SERVICE_PORT: 8058
+    ports:
+      - "8058:8058"
+
+  neuro-phenotyping-service:
+    build:
+      context: .
+      dockerfile: ai-services/neuro-phenotyping-service/Dockerfile
+    container_name: neuroengine-neuro-phenotyping-service
+    environment:
+      SERVICE_PORT: 8059
+    ports:
+      - "8059:8059"
+
+  multimodal-ai-service:
+    build:
+      context: .
+      dockerfile: ai-services/multimodal-ai-service/Dockerfile
+    container_name: neuroengine-multimodal-ai-service
+    environment:
+      SERVICE_PORT: 8060
+    ports:
+      - "8060:8060"
+
+  semantic-preparation:
+    build:
+      context: .
+      dockerfile: middleware/semantic-preparation/Dockerfile
+    container_name: neuroengine-semantic-preparation
+    environment:
+      SERVICE_PORT: 8066
+    ports:
+      - "8066:8066"
+
+  agent-orchestration:
+    build:
+      context: .
+      dockerfile: middleware/agent-orchestration/Dockerfile
+    container_name: neuroengine-agent-orchestration
+    environment:
+      SERVICE_PORT: 8067
+    ports:
+      - "8067:8067"
+
+  openai-toolbox:
+    build:
+      context: .
+      dockerfile: middleware/openai-toolbox/Dockerfile
+    container_name: neuroengine-openai-toolbox
+    environment:
+      SERVICE_PORT: 8068
+    ports:
+      - "8068:8068"
+
+  tuning-registry:
+    build:
+      context: .
+      dockerfile: middleware/tuning-registry/Dockerfile
+    container_name: neuroengine-tuning-registry
+    environment:
+      SERVICE_PORT: 8069
+    ports:
+      - "8069:8069"
+
   postgres:
     image: pgvector/pgvector:pg16
     container_name: neuroengine-postgres
@@ -7,7 +173,7 @@ services:
       POSTGRES_USER: neuroengine
       POSTGRES_PASSWORD: neuroengine
     ports:
-      - "5432:5432"
+      - "8061:5432"
     volumes:
       - postgres-data:/var/lib/postgresql/data
 
@@ -15,7 +181,7 @@ services:
     image: redis:7
     container_name: neuroengine-redis
     ports:
-      - "6379:6379"
+      - "8062:6379"
 
   zookeeper:
     image: confluentinc/cp-zookeeper:7.6.1
@@ -30,11 +196,11 @@ services:
     depends_on:
       - zookeeper
     ports:
-      - "9092:9092"
+      - "8063:9092"
     environment:
       KAFKA_BROKER_ID: 1
       KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
-      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:8063
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
 
   temporal:
@@ -49,7 +215,7 @@ services:
       POSTGRES_PWD: neuroengine
       POSTGRES_SEEDS: postgres
     ports:
-      - "7233:7233"
+      - "8064:7233"
 
 volumes:
   postgres-data:

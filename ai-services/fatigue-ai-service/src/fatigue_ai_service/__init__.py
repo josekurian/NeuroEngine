@@ -1,0 +1,1 @@
+"""Fatigue AI service package."""

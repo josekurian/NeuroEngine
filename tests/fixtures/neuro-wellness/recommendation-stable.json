@@ -1,0 +1,14 @@
+{
+  "patient_id": "patient-002",
+  "tenant_id": "sandbox-hospital",
+  "facility_id": "west-clinic",
+  "program": "sleep-optimization",
+  "signals": {
+    "sleep_hours": 7.3,
+    "stress_level": 4,
+    "recovery_score": 82,
+    "energy_level": 7,
+    "adherence_percent": 88
+  },
+  "journal_note": "Energy is improving and sleep timing has stabilized this week."
+}

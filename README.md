@@ -37,13 +37,51 @@ This repository is structured as an enterprise platform starter for OCI and Azur
 - Local development stack for PostgreSQL, Redis, Kafka, and Temporal
 - Initial Kubernetes namespace topology
 - Architecture and compliance documentation for enterprise platform direction
+- Frontend clinical service workspace definitions with separate menus, pages, and tabs for development, testing, and monitoring
+- Enterprise hospital expansion documentation covering API, MCP, agent teams, and governance boundaries
+- React clinical workspace shell with a left-side service menu
+- FastAPI API gateway and seven container-ready clinical AI service starters
+
+## Clinical AI service list
+
+| Service | Purpose | Frontend route | Port |
+| --- | --- | --- | --- |
+| Neuro-Wellness AI | Recovery, stress, and behavioral guidance | `/services/neuro-wellness` | `8054` |
+| Seizure Intelligence | EEG anomaly detection and seizure-risk workflows | `/services/seizure-intelligence` | `8055` |
+| Pediatric Biomarkers | Pediatric monitoring and anomaly tracking | `/services/pediatric-biomarkers` | `8056` |
+| Sleep Analytics | Sleep staging and circadian forecasting | `/services/sleep-analytics` | `8057` |
+| Fatigue AI | Burnout and fatigue scoring | `/services/fatigue-ai` | `8058` |
+| Neuro Phenotyping | Longitudinal phenotype and baseline modeling | `/services/neuro-phenotyping` | `8059` |
+| Multimodal Intelligence | Cross-modality fusion across EEG, imaging, speech, and wearables | `/services/multimodal-intelligence` | `8060` |
+
+## Local port plan
+
+- `8051` neuro web frontend
+- `8052` API gateway
+- `8053` service registry
+- `8054` neuro-wellness service
+- `8055` seizure intelligence service
+- `8056` pediatric biomarker service
+- `8057` sleep analytics service
+- `8058` fatigue AI service
+- `8059` neuro phenotyping service
+- `8060` multimodal intelligence service
+- `8061` PostgreSQL
+- `8062` Redis
+- `8063` Kafka
+- `8064` Temporal
+- `8066` semantic preparation service
+- `8067` agent orchestration service
+- `8068` OpenAI ToolBox gateway
 
 ## Quick start
 
 1. Create a virtual environment and install backend dependencies.
 2. Copy `.env.example` to `.env` and fill in secrets.
 3. Start local infrastructure with `docker compose up -d`.
-4. Run the service registry with `uvicorn service_registry.main:app --reload --app-dir middleware/service-registry/src`.
+4. Run the service registry with `uvicorn service_registry.main:app --reload --app-dir middleware/service-registry/src --port 8053`.
+5. Run the gateway with `uvicorn neuro_gateway.main:app --reload --app-dir gateway/api-gateway/src --port 8052`.
+6. Run the frontend with `npm run dev` from `frontend/neuro-web`.
 
 ## Initial priorities
 
@@ -52,3 +90,8 @@ This repository is structured as an enterprise platform starter for OCI and Azur
 - Define event contracts for EEG, wearable, sleep, and clinical document ingestion
 - Stand up the first clinical workflows for seizure escalation and pediatric sleep analytics
 - Add validation, test coverage, and deployment automation per service
+
+## Documentation rule
+
+- Strategic platform documentation should be maintained in Markdown and exported as `.docx` artifacts for business and hospital stakeholder sharing
+- The current consolidated Word deliverable is `docs/architecture/NeuroEngine-Architecture-Package.docx`

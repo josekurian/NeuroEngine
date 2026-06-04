@@ -1,6 +1,7 @@
 type Query {
   platformStatus: PlatformStatus!
   registeredServices: [RegisteredService!]!
+  serviceCatalog: [ClinicalService!]!
 }
 
 type PlatformStatus {
@@ -16,4 +17,16 @@ type RegisteredService {
   endpoint: String!
   capabilities: [String!]!
   complianceTags: [String!]!
+}
+
+type ClinicalService {
+  key: String!
+  label: String!
+  description: String!
+  deploymentTier: String!
+  apiInterfaces: [String!]!
+  mcpServers: [String!]!
+  developmentCapabilities: [String!]!
+  testingCapabilities: [String!]!
+  monitoringCapabilities: [String!]!
 }

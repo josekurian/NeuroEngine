@@ -1,0 +1,26 @@
+{
+  "records": [
+    {
+      "record_id": "hc-sleep-001",
+      "device_uid": "pixel-watch-01",
+      "device_model": "Pixel Watch 3",
+      "signal_type": "sleep.session.v1",
+      "recorded_at": "2026-05-26T07:00:00Z",
+      "value": 6.9,
+      "unit": "hours",
+      "quality_score": 0.93,
+      "timezone": "America/Chicago"
+    },
+    {
+      "record_id": "hc-spo2-001",
+      "device_uid": "pixel-watch-01",
+      "device_model": "Pixel Watch 3",
+      "signal_type": "spo2.measurement.v1",
+      "recorded_at": "2026-05-26T07:02:00Z",
+      "value": 97,
+      "unit": "percent",
+      "quality_score": 0.91,
+      "timezone": "America/Chicago"
+    }
+  ]
+}

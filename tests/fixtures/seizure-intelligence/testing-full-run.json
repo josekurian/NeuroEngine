@@ -1,0 +1,19 @@
+{
+  "case_id": "case-001",
+  "patient_id": "patient-001",
+  "eeg_study_id": "study-001",
+  "tenant_id": "sandbox-hospital",
+  "facility_id": "main-campus",
+  "spike_count": 7,
+  "rhythmicity_score": 0.74,
+  "seizure_probability": 0.78,
+  "artifact_ratio": 0.08,
+  "heart_rate_variability": 38,
+  "prior_seizure_history": true,
+  "medication_adherence_percent": 72,
+  "expected_risk_band": "high",
+  "max_alert_latency_seconds": 55,
+  "expected_false_positive_rate": 0.08,
+  "waveform_integrity_passed": true,
+  "escalation_acknowledged": true
+}

@@ -1,0 +1,14 @@
+{
+  "patient_id": "patient-001",
+  "tenant_id": "sandbox-hospital",
+  "facility_id": "main-campus",
+  "program": "recovery",
+  "signals": {
+    "sleep_hours": 5.2,
+    "stress_level": 8,
+    "recovery_score": 44,
+    "energy_level": 3,
+    "adherence_percent": 52
+  },
+  "journal_note": "Poor sleep and low recovery after back-to-back overnight shifts."
+}

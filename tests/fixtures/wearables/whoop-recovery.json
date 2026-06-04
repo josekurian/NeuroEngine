@@ -1,0 +1,26 @@
+{
+  "cycles": [
+    {
+      "cycle_id": "whoop-recovery-001",
+      "device_id": "whoop-5-01",
+      "device_model": "WHOOP 5.0",
+      "signal_type": "recovery.score.v1",
+      "recorded_at": "2026-05-26T10:00:00Z",
+      "value": 79,
+      "unit": "score",
+      "quality_score": 0.93,
+      "timezone": "America/Chicago"
+    },
+    {
+      "cycle_id": "whoop-resp-001",
+      "device_id": "whoop-5-01",
+      "device_model": "WHOOP 5.0",
+      "signal_type": "respiration.rate.v1",
+      "recorded_at": "2026-05-26T10:05:00Z",
+      "value": 14.2,
+      "unit": "breaths_per_min",
+      "quality_score": 0.92,
+      "timezone": "America/Chicago"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "patient_id": "test-patient",
+  "tenant_id": "sandbox-hospital",
+  "facility_id": "main-campus",
+  "sleep_hours": 7.5,
+  "stress_level": 4,
+  "recovery_score": 78,
+  "energy_level": 7,
+  "adherence_percent": 86,
+  "expected_risk_level": "stable",
+  "blocked_terms_present": false,
+  "alert_latency_seconds": 45,
+  "recommendation_count": 3
+}
